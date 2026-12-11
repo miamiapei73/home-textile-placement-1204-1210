@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><script>(function(){window.__idata_artifact_error__=[];function _record(t){t=String(t==null?'unknown error':t).slice(0,5000);window.__idata_artifact_error__.push(t);try{window.parent&&window.parent.postMessage({type:'artifact-error',message:t.slice(0,500)},'*');}catch(_e){}}window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_record(parts.join('\n'));},true);window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_record((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});})();</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家纺行业 · 版位与创意形式消耗占比结构（三层级行业口径）</title>
+<script src="https://unpkg.com/echarts@5.4.3/dist/echarts.min.js"></script>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #f4f6fa; color: #1f2430;
+         font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+         font-size: 13px; line-height: 1.62; -webkit-text-size-adjust: 100%; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 20px 16px 48px; }
+  header { background: linear-gradient(135deg, #296BEF 0%, #575BD9 100%); color: #fff;
+           border-radius: 14px; padding: 22px 24px; margin-bottom: 16px;
+           box-shadow: 0 6px 18px rgba(41,107,239,.22); }
+  header h1 { margin: 0 0 8px; font-size: 21px; font-weight: 700; letter-spacing: .3px; }
+  header .sub { margin: 0; font-size: 12.5px; opacity: .93; }
+  header .tags { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  header .tag { background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.28);
+                border-radius: 999px; padding: 2px 10px; font-size: 11.5px; }
+  .card { background: #fff; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px;
+          box-shadow: 0 1px 3px rgba(24,39,75,.06); }
+  .card h2 { margin: 0 0 14px; font-size: 15.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .card h2::before { content: ""; width: 4px; height: 15px; border-radius: 2px; background: #296BEF; }
+  .card h3 { margin: 20px 0 8px; font-size: 13.5px; font-weight: 700; color: #34405a; }
+  .card h3:first-of-type { margin-top: 8px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+  .kpi { background: #fff; border-radius: 12px; padding: 14px 16px; border-top: 3px solid #296BEF;
+         box-shadow: 0 1px 3px rgba(24,39,75,.06); }
+  .kpi-name { font-size: 11.5px; color: #6b7688; min-height: 30px; }
+  .kpi-val { font-size: 22px; font-weight: 700; margin: 4px 0 2px; letter-spacing: -.3px; }
+  .kpi-delta { font-size: 12px; font-weight: 600; }
+  .kpi-sub { font-size: 11px; color: #9aa4b5; margin-top: 2px; }
+  .good { color: #0e9f6e; } .bad { color: #e0483c; } .neu { color: #4a5468; }
+  .insights { margin: 0; padding-left: 20px; }
+  .insights li { margin-bottom: 9px; }
+  .chart { width: 100%; height: 360px; }
+  .chart-sm { height: 320px; }
+  .tbl-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 660px; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid #eef1f6; white-space: nowrap; }
+  th { background: #f7f9fc; color: #4a5468; font-weight: 600; font-size: 12px; border-bottom: 1px solid #e4e9f2; }
+  th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: #fff; z-index: 1; }
+  th:first-child { background: #f7f9fc; }
+  th.l, td.l { text-align: left; }
+  tbody tr:hover td { background: #fbfcfe; } tbody tr:hover td:first-child { background: #fbfcfe; }
+  .bar-wrap { position: relative; display: block; }
+  .bar-wrap .fill { position: absolute; left: 0; top: -1px; bottom: -1px; background: #e6eeff; border-radius: 3px; }
+  .bar-wrap .txt { position: relative; z-index: 1; }
+  .cell-sub { font-size: 11px; color: #9aa4b5; }
+  .form-name { padding-left: 18px; color: #4a5468; }
+  .form-name.top1 { color: #c0392b; font-weight: 700; padding-left: 18px; }
+  .form-name.top2 { color: #e08a1e; font-weight: 700; padding-left: 18px; }
+  .form-name.top3 { color: #c9a227; font-weight: 700; padding-left: 18px; }
+  .form-name.other { color: #9aa4b5; font-style: italic; padding-left: 18px; }
+  .flow-cell { font-weight: 700; color: #1f2430; }
+  .note { margin: 12px 0 0; font-size: 11.5px; color: #8b95a6; line-height: 1.75; }
+  .privacy { background: #eef7f1; border-left: 3px solid #0e9f6e; border-radius: 6px;
+             padding: 10px 14px; font-size: 12px; color: #17603f; margin-bottom: 16px; }
+  ul.plain { margin: 0; padding-left: 18px; font-size: 12px; color: #5b6478; }
+  ul.plain li { margin-bottom: 6px; }
+  details { margin-top: 14px; }
+  summary { cursor: pointer; font-weight: 600; color: #34405a; font-size: 13px; padding: 8px 0; }
+  .legend-hint { font-size: 11.5px; color: #8b95a6; margin: 0 0 6px; }
+  @media (max-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .wrap { padding: 14px 10px 36px; }
+    header { padding: 18px 16px; } header h1 { font-size: 17px; }
+    .card { padding: 14px 12px; }
+    .chart { height: 320px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>家纺行业 · 版位与创意形式消耗占比结构</h1>
+    <p class="sub">KPI 一级行业（消电日百）→ 二级行业（日用百货）→ 三级行业（家纺）三层级口径对比 ｜ 统计周期 2026/12/04–12/10（近 7 天）</p>
+    <div class="tags">
+      <span class="tag">仅披露占比，不含消耗金额</span>
+      <span class="tag">8 个二级流量版位</span>
+      <span class="tag">版位内累计 95% 形式</span>
+      <span class="tag">数据源：g:biz_main_multiple:log_time</span>
+    </div>
+  </header>
+
+  <div class="privacy">
+    <b>脱敏说明：</b>本报告全部结论以「消耗占比」与「占比差值（pp）」呈现，不披露任何消耗金额数值。占比由版位 × 创意形式明细消耗自算，分母为该层级口径同期总消耗。
+  </div>
+
+  <section class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-name">家纺 · 微信视频号占比</div>
+        <div class="kpi-val">54.72%</div>
+        <div class="kpi-delta neu">+5.66pp vs 日用百货</div>
+        <div class="kpi-sub">日用百货 49.05% ｜ 消电日百 30.22%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-name">家纺 · 竖版视频 9:16 占比</div>
+        <div class="kpi-val">75.05%</div>
+        <div class="kpi-delta neu">-13.42pp vs 日用百货</div>
+        <div class="kpi-sub">日用百货 88.47% ｜ 消电日百 44.55%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-name">家纺 · TOP2 版位合计</div>
+        <div class="kpi-val">71.43%</div>
+        <div class="kpi-delta neu">-15.38pp vs 日用百货</div>
+        <div class="kpi-sub">日用百货 86.81% ｜ 消电日百 46.48%</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-name">家纺 · 有消耗创意形式数</div>
+        <div class="kpi-val">21 种</div>
+        <div class="kpi-delta neu">日用百货 24 种</div>
+        <div class="kpi-sub">消电日百 44 种 ｜ 头部形式占比更低</div>
+      </div>
+  </section>
+
+  <section class="card">
+    <h2>执行摘要</h2>
+    <ul class="insights">
+      <li><b>流量向微信视频号集中，但家纺整体版位结构比二级行业更分散：</b>视频号占比 家纺 54.72% &gt; 日用百货 49.05% &gt; 消电日百 30.22%（家纺比二级高 5.66pp、比一级高 24.50pp）；但家纺 TOP2 版位（视频号 + 小程序）合计仅 71.43%，低于日用百货 86.81%、高于消电日百 46.48%，原因是家纺小程序占比 16.71% 显著低于日用百货 37.75%。</li>
+      <li><b>创意形式高度依赖竖版视频 9:16，但家纺明显比二级行业分散：</b>该形式占家纺 75.05%，低于日用百货 88.47%（-13.42pp）、高于消电日百 44.55%（+30.50pp）。家纺有消耗的创意形式 21 种，日用百货 24 种。</li>
+      <li><b>家纺与日用百货最大的版位差异来自小程序与朋友圈：</b>微信小程序 16.71% vs 37.75%（-21.04pp），微信朋友圈 12.09% vs 3.80%（+8.29pp），微信搜一搜 6.89% vs 1.90%（+4.99pp）。</li>
+      <li><b>家纺在形式上的增量集中在搜索与视频号原生类：</b>搜索广告 6.76%（+4.87pp vs 日用百货）、视频号互选广告 图文 16:9 2.73%（+2.34pp）、直播实时画面 4.30%（+2.14pp）、横版视频 16:9 2.63%（+1.67pp）。</li>
+      <li><b>家纺各版位内的形式结构：</b>微信视频号内竖版视频 9:16 占 84.4%、互选广告图文 16:9 占 5.0%；微信小程序内竖版视频 9:16 占 90.0%、直播实时画面占 7.6%；微信搜一搜内搜索广告占 98.0%，形式高度单一。</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>一、版位结构：三层级行业口径对比</h2>
+    <p class="legend-hint">版位占比 = 该版位消耗 ÷ 该层级总消耗；版位按家纺占比降序排列。</p>
+    <div class="chart" id="chartFlow"></div>
+    <h3>版位占比明细</h3>
+    <div class="tbl-scroll">
+      <table id="tblFlow">
+        <thead>
+          <tr>
+            <th class="l">版位</th>
+            <th>家纺<br><span class="cell-sub">三级行业</span></th>
+            <th>日用百货<br><span class="cell-sub">二级行业</span></th>
+            <th>消电日百<br><span class="cell-sub">一级行业</span></th>
+            <th>家纺 vs 日用百货</th>
+            <th>家纺 vs 消电日百</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l flow-cell">微信视频号</td>
+            <td><div class="bar-wrap"><div class="fill" style="width:54.715%"></div><div class="txt">54.72%</div></div></td>
+            <td>49.05%</td>
+            <td>30.22%</td>
+            <td><span style="color:#296BEF;font-weight:600">+5.66pp</span></td>
+            <td><span style="color:#296BEF;font-weight:600">+24.50pp</span></td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">微信小程序</td>
+            <td><div class="bar-wrap"><div class="fill" style="width:16.71%"></div><div class="txt">16.71%</div></div></td>
+            <td>37.75%</td>
+            <td>16.27%</td>
+            <td><span style="color:#e0483c;font-weight:600">-21.04pp</span></td>
+            <td><span style="color:#296BEF;font-weight:600">+0.44pp</span></td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">微信朋友圈</td>
+            <td><div class="bar-wrap"><div class="fill" style="width:12.085%"></div><div class="txt">12.09%</div></div></td>
+            <td>3.80%</td>
+            <td>12.87%</td>
+            <td><span style="color:#296BEF;font-weight:600">+8.29pp</span></td>
+            <td><span style="color:#e0483c;font-weight:600">-0.79pp</span></td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">微信搜一搜</td>
+            <td><div class="bar-wrap"><div class="fill" style="width:6.891%"></div><div class="txt">6.89%</div></div></td>
+            <td>1.90%</td>
+            <td>2.15%</td>
+            <td><span style="color:#296BEF;font-weight:600">+4.99pp</span></td>
+            <td><span style="color:#296BEF;font-weight:600">+4.74pp</span></td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">微信公众号</td>
+            <td><div class="bar-wrap"><div class="fill" style="width:6.887%"></div><div class="txt">6.89%</div></div></td>
+            <td>4.44%</td>
+            <td>4.74%</td>
+            <td><span style="color:#296BEF;font-weight:600">+2.44pp</span></td>
+            <td><span style="color:#296BEF;font-weight:600">+2.15pp</span></td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">平台与内容广告</td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.574%"></div><div class="txt">2.57%</div></div></td>
+            <td>2.71%</td>
+            <td>22.29%</td>
+            <td><span style="color:#e0483c;font-weight:600">-0.14pp</span></td>
+            <td><span style="color:#e0483c;font-weight:600">-19.72pp</span></td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">搜索广告</td>
+            <td><div class="bar-wrap"><div class="fill" style="width:0.077%"></div><div class="txt">0.08%</div></div></td>
+            <td>0.13%</td>
+            <td>0.40%</td>
+            <td><span style="color:#e0483c;font-weight:600">-0.05pp</span></td>
+            <td><span style="color:#e0483c;font-weight:600">-0.32pp</span></td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">移动联盟</td>
+            <td><div class="bar-wrap"><div class="fill" style="width:0.062%"></div><div class="txt">0.06%</div></div></td>
+            <td>0.21%</td>
+            <td>11.06%</td>
+            <td><span style="color:#e0483c;font-weight:600">-0.15pp</span></td>
+            <td><span style="color:#e0483c;font-weight:600">-11.00pp</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">消耗占比不足 0.05% 的版位已并入「其他版位」。占比四舍五入保留两位小数，各行合计可能不完全等于 100%。</p>
+  </section>
+
+  <section class="card">
+    <h2>二、各版位的跑量创意形式占比</h2>
+    <p class="legend-hint">先看家纺各版位内的形式分布（热力值 = 该形式在本版位内的消耗占比），再按层级展开明细表。版位内累计占比达 95% 的形式单独列出，其余合并为「其他形式」。</p>
+    <div class="chart" id="chartHeat"></div>
+    <h3>家纺（三级行业）版位 × 创意形式</h3>
+    <div class="tbl-scroll">
+      <table id="tblF3">
+        <thead>
+          <tr>
+            <th class="l">版位</th>
+            <th class="l">创意形式</th>
+            <th>版位内占比</th>
+            <th>占家纺总消耗</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l" rowspan="5"><span class="flow-cell">微信视频号</span><div class="cell-sub">占层级 54.72%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:84.36%"></div><div class="txt">84.36%</div></div></td>
+            <td>46.16%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">视频号互选广告 图文 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.98%"></div><div class="txt">4.98%</div></div></td>
+            <td>2.73%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">视频号动态原生推广</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.75%"></div><div class="txt">3.75%</div></div></td>
+            <td>2.05%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">直播实时画面</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.73%"></div><div class="txt">3.73%</div></div></td>
+            <td>2.04%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.18%"></div><div class="txt">3.18%</div></div></td>
+            <td>1.74%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="3"><span class="flow-cell">微信小程序</span><div class="cell-sub">占层级 16.71%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:89.98%"></div><div class="txt">89.98%</div></div></td>
+            <td>15.04%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">直播实时画面</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:7.59%"></div><div class="txt">7.59%</div></div></td>
+            <td>1.27%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.43%"></div><div class="txt">2.43%</div></div></td>
+            <td>0.41%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="7"><span class="flow-cell">微信朋友圈</span><div class="cell-sub">占层级 12.09%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:63.93%"></div><div class="txt">63.93%</div></div></td>
+            <td>7.73%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">常规多图 1:1 九图</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:12.52%"></div><div class="txt">12.52%</div></div></td>
+            <td>1.51%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">直播实时画面</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:7.74%"></div><div class="txt">7.74%</div></div></td>
+            <td>0.94%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">卡片广告 横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:5.85%"></div><div class="txt">5.85%</div></div></td>
+            <td>0.71%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">常规大图 1:1</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.57%"></div><div class="txt">4.57%</div></div></td>
+            <td>0.55%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">竖版大图 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:1.68%"></div><div class="txt">1.68%</div></div></td>
+            <td>0.20%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.71%"></div><div class="txt">3.71%</div></div></td>
+            <td>0.45%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="2"><span class="flow-cell">微信搜一搜</span><div class="cell-sub">占层级 6.89%</div></td>
+            <td class="l"><span class="form-name top1">搜索广告</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:98.05%"></div><div class="txt">98.05%</div></div></td>
+            <td>6.76%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:1.95%"></div><div class="txt">1.95%</div></div></td>
+            <td>0.13%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="6"><span class="flow-cell">微信公众号</span><div class="cell-sub">占层级 6.89%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:56.2%"></div><div class="txt">56.20%</div></div></td>
+            <td>3.87%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:22.51%"></div><div class="txt">22.51%</div></div></td>
+            <td>1.55%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:6.58%"></div><div class="txt">6.58%</div></div></td>
+            <td>0.45%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">卡片广告 横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:5.79%"></div><div class="txt">5.79%</div></div></td>
+            <td>0.40%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">常规多图 1:1 九图</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.2%"></div><div class="txt">4.20%</div></div></td>
+            <td>0.29%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.72%"></div><div class="txt">4.72%</div></div></td>
+            <td>0.33%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="3"><span class="flow-cell">平台与内容广告</span><div class="cell-sub">占层级 2.57%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:83.18%"></div><div class="txt">83.18%</div></div></td>
+            <td>2.14%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:12.71%"></div><div class="txt">12.71%</div></div></td>
+            <td>0.33%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.11%"></div><div class="txt">4.11%</div></div></td>
+            <td>0.11%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="3"><span class="flow-cell">搜索广告</span><div class="cell-sub">占层级 0.08%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:94.18%"></div><div class="txt">94.18%</div></div></td>
+            <td>0.07%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.37%"></div><div class="txt">3.37%</div></div></td>
+            <td>0.00%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.45%"></div><div class="txt">2.45%</div></div></td>
+            <td>0.00%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="5"><span class="flow-cell">移动联盟</span><div class="cell-sub">占层级 0.06%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:82.23%"></div><div class="txt">82.23%</div></div></td>
+            <td>0.05%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:6.26%"></div><div class="txt">6.26%</div></div></td>
+            <td>0.00%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">竖版大图 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:5.97%"></div><div class="txt">5.97%</div></div></td>
+            <td>0.00%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">卡片广告 横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.24%"></div><div class="txt">2.24%</div></div></td>
+            <td>0.00%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.31%"></div><div class="txt">3.31%</div></div></td>
+            <td>0.00%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <details>
+      <summary>展开：日用百货（二级行业）版位 × 创意形式</summary>
+      <div class="tbl-scroll" style="margin-top:8px;">
+        <table id="tblF2">
+          <thead>
+            <tr>
+              <th class="l">版位</th>
+              <th class="l">创意形式</th>
+              <th>版位内占比</th>
+              <th>占日用百货总消耗</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td class="l" rowspan="3"><span class="flow-cell">微信视频号</span><div class="cell-sub">占层级 49.05%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:92.42%"></div><div class="txt">92.42%</div></div></td>
+            <td>45.34%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">视频号动态原生推广</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.87%"></div><div class="txt">2.87%</div></div></td>
+            <td>1.41%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.71%"></div><div class="txt">4.71%</div></div></td>
+            <td>2.31%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="2"><span class="flow-cell">微信小程序</span><div class="cell-sub">占层级 37.75%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:95.23%"></div><div class="txt">95.23%</div></div></td>
+            <td>35.95%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.77%"></div><div class="txt">4.77%</div></div></td>
+            <td>1.80%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="8"><span class="flow-cell">微信公众号</span><div class="cell-sub">占层级 4.44%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:56.06%"></div><div class="txt">56.06%</div></div></td>
+            <td>2.49%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:20.3%"></div><div class="txt">20.30%</div></div></td>
+            <td>0.90%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:11.03%"></div><div class="txt">11.03%</div></div></td>
+            <td>0.49%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">常规多图 1:1 九图</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.72%"></div><div class="txt">3.72%</div></div></td>
+            <td>0.17%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">卡片广告 横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:1.98%"></div><div class="txt">1.98%</div></div></td>
+            <td>0.09%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">视频号动态原生推广</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:1.83%"></div><div class="txt">1.83%</div></div></td>
+            <td>0.08%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">960×540单图</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:1.58%"></div><div class="txt">1.58%</div></div></td>
+            <td>0.07%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.5%"></div><div class="txt">3.50%</div></div></td>
+            <td>0.15%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="6"><span class="flow-cell">微信朋友圈</span><div class="cell-sub">占层级 3.80%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:55.12%"></div><div class="txt">55.12%</div></div></td>
+            <td>2.09%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">常规多图 1:1 九图</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:19.95%"></div><div class="txt">19.95%</div></div></td>
+            <td>0.76%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">直播实时画面</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:10.22%"></div><div class="txt">10.22%</div></div></td>
+            <td>0.39%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">常规大图 1:1</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:7.93%"></div><div class="txt">7.93%</div></div></td>
+            <td>0.30%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">卡片广告 横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.61%"></div><div class="txt">2.61%</div></div></td>
+            <td>0.10%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.16%"></div><div class="txt">4.16%</div></div></td>
+            <td>0.16%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="4"><span class="flow-cell">平台与内容广告</span><div class="cell-sub">占层级 2.71%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:86.97%"></div><div class="txt">86.97%</div></div></td>
+            <td>2.36%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:5.61%"></div><div class="txt">5.61%</div></div></td>
+            <td>0.15%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.17%"></div><div class="txt">4.17%</div></div></td>
+            <td>0.11%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.25%"></div><div class="txt">3.25%</div></div></td>
+            <td>0.09%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="2"><span class="flow-cell">微信搜一搜</span><div class="cell-sub">占层级 1.90%</div></td>
+            <td class="l"><span class="form-name top1">搜索广告</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:98.94%"></div><div class="txt">98.94%</div></div></td>
+            <td>1.88%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:1.06%"></div><div class="txt">1.06%</div></div></td>
+            <td>0.02%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="5"><span class="flow-cell">移动联盟</span><div class="cell-sub">占层级 0.21%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:67.36%"></div><div class="txt">67.36%</div></div></td>
+            <td>0.14%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:15.37%"></div><div class="txt">15.37%</div></div></td>
+            <td>0.03%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">竖版大图 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:7.18%"></div><div class="txt">7.18%</div></div></td>
+            <td>0.01%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">卡片广告 横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:5.24%"></div><div class="txt">5.24%</div></div></td>
+            <td>0.01%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.84%"></div><div class="txt">4.84%</div></div></td>
+            <td>0.01%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="6"><span class="flow-cell">搜索广告</span><div class="cell-sub">占层级 0.13%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:74.51%"></div><div class="txt">74.51%</div></div></td>
+            <td>0.10%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:9.81%"></div><div class="txt">9.81%</div></div></td>
+            <td>0.01%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:6.57%"></div><div class="txt">6.57%</div></div></td>
+            <td>0.01%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">搜索广告</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.37%"></div><div class="txt">3.37%</div></div></td>
+            <td>0.00%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">闪屏视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.85%"></div><div class="txt">2.85%</div></div></td>
+            <td>0.00%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.89%"></div><div class="txt">2.89%</div></div></td>
+            <td>0.00%</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <details>
+      <summary>展开：消电日百（一级行业）版位 × 创意形式</summary>
+      <div class="tbl-scroll" style="margin-top:8px;">
+        <table id="tblF1">
+          <thead>
+            <tr>
+              <th class="l">版位</th>
+              <th class="l">创意形式</th>
+              <th>版位内占比</th>
+              <th>占消电日百总消耗</th>
+            </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td class="l" rowspan="5"><span class="flow-cell">微信视频号</span><div class="cell-sub">占层级 30.22%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:69.38%"></div><div class="txt">69.38%</div></div></td>
+            <td>20.96%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">未标注形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:15.69%"></div><div class="txt">15.69%</div></div></td>
+            <td>4.74%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">视频号互选广告 图文 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:6.79%"></div><div class="txt">6.79%</div></div></td>
+            <td>2.05%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">视频号动态原生推广</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.14%"></div><div class="txt">4.14%</div></div></td>
+            <td>1.25%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.0%"></div><div class="txt">4.00%</div></div></td>
+            <td>1.21%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="11"><span class="flow-cell">平台与内容广告</span><div class="cell-sub">占层级 22.29%</div></td>
+            <td class="l"><span class="form-name top1">未标注形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:28.94%"></div><div class="txt">28.94%</div></div></td>
+            <td>6.45%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">1280x720视频</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:23.15%"></div><div class="txt">23.15%</div></div></td>
+            <td>5.16%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:11.22%"></div><div class="txt">11.22%</div></div></td>
+            <td>2.50%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:9.14%"></div><div class="txt">9.14%</div></div></td>
+            <td>2.04%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">腾讯新闻</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:5.75%"></div><div class="txt">5.75%</div></div></td>
+            <td>1.28%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:5.65%"></div><div class="txt">5.65%</div></div></td>
+            <td>1.26%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">竖版大图 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.95%"></div><div class="txt">3.95%</div></div></td>
+            <td>0.88%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">1482</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.25%"></div><div class="txt">3.25%</div></div></td>
+            <td>0.72%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">腾讯视频APP-Phone版-个人中心置顶位-16:9视频</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.13%"></div><div class="txt">3.13%</div></div></td>
+            <td>0.70%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">闪屏轻互动</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.71%"></div><div class="txt">2.71%</div></div></td>
+            <td>0.60%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.12%"></div><div class="txt">3.12%</div></div></td>
+            <td>0.70%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="3"><span class="flow-cell">微信小程序</span><div class="cell-sub">占层级 16.27%</div></td>
+            <td class="l"><span class="form-name top1">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:94.33%"></div><div class="txt">94.33%</div></div></td>
+            <td>15.35%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">直播实时画面</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.04%"></div><div class="txt">2.04%</div></div></td>
+            <td>0.33%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.62%"></div><div class="txt">3.62%</div></div></td>
+            <td>0.59%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="9"><span class="flow-cell">微信朋友圈</span><div class="cell-sub">占层级 12.87%</div></td>
+            <td class="l"><span class="form-name top1">横版视频 4:3</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:36.93%"></div><div class="txt">36.93%</div></div></td>
+            <td>4.75%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">常规多图 1:1 九图</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:18.78%"></div><div class="txt">18.78%</div></div></td>
+            <td>2.42%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:14.26%"></div><div class="txt">14.26%</div></div></td>
+            <td>1.84%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">常规大图 1:1</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:9.35%"></div><div class="txt">9.35%</div></div></td>
+            <td>1.20%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:5.8%"></div><div class="txt">5.80%</div></div></td>
+            <td>0.75%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">卡片广告 横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.76%"></div><div class="txt">3.76%</div></div></td>
+            <td>0.48%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">竖版大图 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.66%"></div><div class="txt">3.66%</div></div></td>
+            <td>0.47%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.48%"></div><div class="txt">3.48%</div></div></td>
+            <td>0.45%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.98%"></div><div class="txt">3.98%</div></div></td>
+            <td>0.51%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="6"><span class="flow-cell">移动联盟</span><div class="cell-sub">占层级 11.06%</div></td>
+            <td class="l"><span class="form-name top1">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:30.69%"></div><div class="txt">30.69%</div></div></td>
+            <td>3.40%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">竖版大图 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:27.3%"></div><div class="txt">27.30%</div></div></td>
+            <td>3.02%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:22.58%"></div><div class="txt">22.58%</div></div></td>
+            <td>2.50%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">搜索广告</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:11.92%"></div><div class="txt">11.92%</div></div></td>
+            <td>1.32%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:6.8%"></div><div class="txt">6.80%</div></div></td>
+            <td>0.75%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:0.71%"></div><div class="txt">0.71%</div></div></td>
+            <td>0.08%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="7"><span class="flow-cell">微信公众号</span><div class="cell-sub">占层级 4.74%</div></td>
+            <td class="l"><span class="form-name top1">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:29.73%"></div><div class="txt">29.73%</div></div></td>
+            <td>1.41%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:27.26%"></div><div class="txt">27.26%</div></div></td>
+            <td>1.29%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">960×540单图</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:17.53%"></div><div class="txt">17.53%</div></div></td>
+            <td>0.83%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:16.25%"></div><div class="txt">16.25%</div></div></td>
+            <td>0.77%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">常规多图 1:1 九图</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.92%"></div><div class="txt">2.92%</div></div></td>
+            <td>0.14%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">未标注形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:2.84%"></div><div class="txt">2.84%</div></div></td>
+            <td>0.14%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.48%"></div><div class="txt">3.48%</div></div></td>
+            <td>0.17%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="3"><span class="flow-cell">微信搜一搜</span><div class="cell-sub">占层级 2.15%</div></td>
+            <td class="l"><span class="form-name top1">搜索广告</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:85.86%"></div><div class="txt">85.86%</div></div></td>
+            <td>1.84%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">搜一搜合约品专</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:10.76%"></div><div class="txt">10.76%</div></div></td>
+            <td>0.23%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:3.38%"></div><div class="txt">3.38%</div></div></td>
+            <td>0.07%</td>
+          </tr>
+          <tr>
+            <td class="l" rowspan="7"><span class="flow-cell">搜索广告</span><div class="cell-sub">占层级 0.40%</div></td>
+            <td class="l"><span class="form-name top1">闪屏-纯静态</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:26.62%"></div><div class="txt">26.62%</div></div></td>
+            <td>0.11%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top2">搜索广告</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:22.67%"></div><div class="txt">22.67%</div></div></td>
+            <td>0.09%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name top3">竖版视频 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:17.16%"></div><div class="txt">17.16%</div></div></td>
+            <td>0.07%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">横版大图 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:13.32%"></div><div class="txt">13.32%</div></div></td>
+            <td>0.05%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">竖版大图 9:16</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:10.73%"></div><div class="txt">10.73%</div></div></td>
+            <td>0.04%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name ">横版视频 16:9</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.82%"></div><div class="txt">4.82%</div></div></td>
+            <td>0.02%</td>
+          </tr>
+          <tr>
+            
+            <td class="l"><span class="form-name other">其他形式</span></td>
+            <td><div class="bar-wrap"><div class="fill" style="width:4.68%"></div><div class="txt">4.68%</div></div></td>
+            <td>0.02%</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+    <p class="note">「版位内占比」各行合计约 100%；「占该层级总消耗」可直接跨版位比较。红色 / 橙色 / 黄色为该版位内占比前三的形式。</p>
+  </section>
+
+  <section class="card">
+    <h2>三、家纺与上级行业的结构差异</h2>
+    <h3>创意形式占比差（家纺 − 日用百货，pp）</h3>
+    <div class="chart chart-sm" id="chartDiff"></div>
+    <h3>形式层面差异明细</h3>
+    <div class="tbl-scroll">
+      <table id="tblDiffForm">
+        <thead>
+          <tr>
+            <th class="l">创意形式</th>
+            <th>家纺</th>
+            <th>日用百货</th>
+            <th>差值</th>
+            <th>消电日百</th>
+            <th>备注</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">搜索广告</td>
+            <td>6.76%</td>
+            <td>1.89%</td>
+            <td><span style="color:#296BEF;font-weight:600">+4.87pp</span></td>
+            <td>3.27%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">视频号互选广告 图文 16:9</td>
+            <td>2.73%</td>
+            <td>0.38%</td>
+            <td><span style="color:#296BEF;font-weight:600">+2.34pp</span></td>
+            <td>2.05%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">直播实时画面</td>
+            <td>4.30%</td>
+            <td>2.16%</td>
+            <td><span style="color:#296BEF;font-weight:600">+2.14pp</span></td>
+            <td>0.94%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">横版视频 16:9</td>
+            <td>2.63%</td>
+            <td>0.96%</td>
+            <td><span style="color:#296BEF;font-weight:600">+1.67pp</span></td>
+            <td>3.75%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">卡片广告 横版大图 16:9</td>
+            <td>1.16%</td>
+            <td>0.21%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.95pp</span></td>
+            <td>0.53%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">常规多图 1:1 九图</td>
+            <td>2.01%</td>
+            <td>1.10%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.91pp</span></td>
+            <td>2.67%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">视频号动态原生推广</td>
+            <td>2.23%</td>
+            <td>1.49%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.74pp</span></td>
+            <td>1.29%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">常规大图 1:1</td>
+            <td>1.29%</td>
+            <td>0.96%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.33pp</span></td>
+            <td>1.62%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">常规多图 1:1 三图</td>
+            <td>0.24%</td>
+            <td>0.09%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.15pp</span></td>
+            <td>0.05%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">搜一搜合约品专</td>
+            <td>0.13%</td>
+            <td>0.02%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.12pp</span></td>
+            <td>0.23%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">竖版大图 9:16</td>
+            <td>0.28%</td>
+            <td>0.18%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.10pp</span></td>
+            <td>4.52%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">常规多图 1:1 四图</td>
+            <td>0.21%</td>
+            <td>0.13%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.08pp</span></td>
+            <td>0.09%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">激励浏览广告</td>
+            <td>0.15%</td>
+            <td>0.07%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.08pp</span></td>
+            <td>0.03%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">卡片广告 横版视频 16:9</td>
+            <td>0.08%</td>
+            <td>0.01%</td>
+            <td><span style="color:#296BEF;font-weight:600">+0.07pp</span></td>
+            <td>0.10%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">未标注形式</td>
+            <td>—</td>
+            <td>0.00%</td>
+            <td><span class="neu">—</span></td>
+            <td>11.34%</td>
+            <td class="l"><span class="cell-sub">一级行业口径特有</span></td>
+          </tr>
+          <tr>
+            <td class="l">常规多图 1:1 六图</td>
+            <td>0.05%</td>
+            <td>0.05%</td>
+            <td><span style="color:#e0483c;font-weight:600">-0.01pp</span></td>
+            <td>0.11%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">闪屏视频 9:16</td>
+            <td>0.00%</td>
+            <td>0.02%</td>
+            <td><span style="color:#e0483c;font-weight:600">-0.02pp</span></td>
+            <td>0.03%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">960×540单图</td>
+            <td>—</td>
+            <td>0.07%</td>
+            <td><span style="color:#e0483c;font-weight:600">-0.07pp</span></td>
+            <td>0.83%</td>
+            <td class="l"><span class="cell-sub">家纺无</span></td>
+          </tr>
+          <tr>
+            <td class="l">横版大图 16:9</td>
+            <td>0.70%</td>
+            <td>1.74%</td>
+            <td><span style="color:#e0483c;font-weight:600">-1.03pp</span></td>
+            <td>7.97%</td>
+            <td class="l"></td>
+          </tr>
+          <tr>
+            <td class="l">竖版视频 9:16</td>
+            <td>75.05%</td>
+            <td>88.47%</td>
+            <td><span style="color:#e0483c;font-weight:600">-13.42pp</span></td>
+            <td>44.55%</td>
+            <td class="l"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>版位层面差异明细</h3>
+    <div class="tbl-scroll">
+      <table id="tblDiffFlow">
+        <thead>
+          <tr>
+            <th class="l">版位</th>
+            <th>家纺</th>
+            <th>日用百货</th>
+            <th>差值</th>
+            <th>消电日百</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l flow-cell">微信视频号</td>
+            <td>54.72%</td>
+            <td>49.05%</td>
+            <td><span style="color:#296BEF;font-weight:600">+5.66pp</span></td>
+            <td>30.22%</td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">微信小程序</td>
+            <td>16.71%</td>
+            <td>37.75%</td>
+            <td><span style="color:#e0483c;font-weight:600">-21.04pp</span></td>
+            <td>16.27%</td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">微信朋友圈</td>
+            <td>12.09%</td>
+            <td>3.80%</td>
+            <td><span style="color:#296BEF;font-weight:600">+8.29pp</span></td>
+            <td>12.87%</td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">微信搜一搜</td>
+            <td>6.89%</td>
+            <td>1.90%</td>
+            <td><span style="color:#296BEF;font-weight:600">+4.99pp</span></td>
+            <td>2.15%</td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">微信公众号</td>
+            <td>6.89%</td>
+            <td>4.44%</td>
+            <td><span style="color:#296BEF;font-weight:600">+2.44pp</span></td>
+            <td>4.74%</td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">平台与内容广告</td>
+            <td>2.57%</td>
+            <td>2.71%</td>
+            <td><span style="color:#e0483c;font-weight:600">-0.14pp</span></td>
+            <td>22.29%</td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">搜索广告</td>
+            <td>0.08%</td>
+            <td>0.13%</td>
+            <td><span style="color:#e0483c;font-weight:600">-0.05pp</span></td>
+            <td>0.40%</td>
+          </tr>
+          <tr>
+            <td class="l flow-cell">移动联盟</td>
+            <td>0.06%</td>
+            <td>0.21%</td>
+            <td><span style="color:#e0483c;font-weight:600">-0.15pp</span></td>
+            <td>11.06%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">差值为家纺占比减日用百货占比，正值表示该形式/版位在家纺更重。占比极低（&lt;0.1%）的形式其差值波动大，仅作结构参考；三层级占比均低于 0.02% 的形式未列出。</p>
+  </section>
+
+  <section class="card">
+    <h2>四、口径与数据说明</h2>
+    <ul class="plain">
+      <li><b>统计周期</b>：2026-12-04 ~ 2026-12-10（近 7 天，与看板「最近 7 天至昨天」口径一致），单期快照，不含环比。</li>
+      <li><b>三层级口径（嵌套包含）</b>：① 消电日百 = <code>team</code> 包含「消电日百」；② 日用百货 = 上述 + <code>industry_for_business</code> 包含「日用百货」；③ 家纺 = 上述 + <code>industry_for_business_three</code> 包含「家纺」。</li>
+      <li><b>版位口径</b>：二级流量（仅拆分 MP，<code>aggregated_ams_flow_name_level2</code>），共 8 个版位：微信视频号、微信朋友圈、微信公众号、微信搜一搜、微信小程序、平台与内容广告、搜索广告、移动联盟。</li>
+      <li><b>创意形式口径</b>：<code>creative_template_id</code>，展示时省略数字 ID、仅保留中文规格（如「竖版视频 9:16」）。一级行业口径中存在 11.34% 的消耗无创意形式记录（取值为 0），集中在平台与内容广告与微信视频号；该部分在日用百货、家纺口径下为 0，因此一级行业与下两级的形式分布不宜逐项对齐。</li>
+      <li><b>不筛链路与售卖类型</b>：与看板口径一致，含竞价与合约消耗、含全部商品消费链路（直播 / 小店 / 其他），故本报告为「行业全链路」视角，非单一链路视角。</li>
+      <li><b>合并规则</b>：版位占比 &lt;0.05% 并入「其他版位」；版位内创意形式按占比降序累计 ≥95% 单独列出，其余合并为「其他形式」。</li>
+      <li><b>占比计算</b>：版位占比 = 版位消耗 ÷ 层级总消耗；版位内占比 = 形式消耗 ÷ 该版位消耗；占层级总消耗 = 形式消耗 ÷ 层级总消耗。三者均由明细自算，未使用聚合比率列。</li>
+      <li><b>脱敏</b>：报告仅展示百分比与百分点差值，不含任何消耗金额、订单金额等绝对值数据。</li>
+    </ul>
+  </section>
+
+</div>
+<script>
+const D = {"scopes": {"消电日百": {"label": "KPI 一级行业 · 消电日百", "flows": [{"name": "微信视频号", "share": 30.217}, {"name": "平台与内容广告", "share": 22.29}, {"name": "微信小程序", "share": 16.267}, {"name": "微信朋友圈", "share": 12.873}, {"name": "移动联盟", "share": 11.065}, {"name": "微信公众号", "share": 4.741}, {"name": "微信搜一搜", "share": 2.147}, {"name": "搜索广告", "share": 0.4}, {"name": "其他版位", "share": 0.001}], "flow_forms": {"微信视频号": [{"form": "竖版视频 9:16", "in_flow": 69.38, "in_scope": 20.965}, {"form": "未标注形式", "in_flow": 15.69, "in_scope": 4.742}, {"form": "视频号互选广告 图文 16:9", "in_flow": 6.79, "in_scope": 2.051}, {"form": "视频号动态原生推广", "in_flow": 4.14, "in_scope": 1.251}, {"form": "其他形式", "in_flow": 4.0, "in_scope": 1.208}], "平台与内容广告": [{"form": "未标注形式", "in_flow": 28.94, "in_scope": 6.45}, {"form": "1280x720视频", "in_flow": 23.15, "in_scope": 5.16}, {"form": "竖版视频 9:16", "in_flow": 11.22, "in_scope": 2.501}, {"form": "横版大图 16:9", "in_flow": 9.14, "in_scope": 2.038}, {"form": "腾讯新闻", "in_flow": 5.75, "in_scope": 1.281}, {"form": "横版视频 16:9", "in_flow": 5.65, "in_scope": 1.259}, {"form": "竖版大图 9:16", "in_flow": 3.95, "in_scope": 0.881}, {"form": "1482", "in_flow": 3.25, "in_scope": 0.723}, {"form": "腾讯视频APP-Phone版-个人中心置顶位-16:9视频", "in_flow": 3.13, "in_scope": 0.698}, {"form": "闪屏轻互动", "in_flow": 2.71, "in_scope": 0.603}, {"form": "其他形式", "in_flow": 3.12, "in_scope": 0.697}], "微信小程序": [{"form": "竖版视频 9:16", "in_flow": 94.33, "in_scope": 15.345}, {"form": "直播实时画面", "in_flow": 2.04, "in_scope": 0.333}, {"form": "其他形式", "in_flow": 3.62, "in_scope": 0.589}], "微信朋友圈": [{"form": "横版视频 4:3", "in_flow": 36.93, "in_scope": 4.754}, {"form": "常规多图 1:1 九图", "in_flow": 18.78, "in_scope": 2.418}, {"form": "竖版视频 9:16", "in_flow": 14.26, "in_scope": 1.836}, {"form": "常规大图 1:1", "in_flow": 9.35, "in_scope": 1.204}, {"form": "横版大图 16:9", "in_flow": 5.8, "in_scope": 0.747}, {"form": "卡片广告 横版大图 16:9", "in_flow": 3.76, "in_scope": 0.483}, {"form": "竖版大图 9:16", "in_flow": 3.66, "in_scope": 0.472}, {"form": "横版视频 16:9", "in_flow": 3.48, "in_scope": 0.448}, {"form": "其他形式", "in_flow": 3.98, "in_scope": 0.512}], "移动联盟": [{"form": "横版大图 16:9", "in_flow": 30.69, "in_scope": 3.396}, {"form": "竖版大图 9:16", "in_flow": 27.3, "in_scope": 3.021}, {"form": "竖版视频 9:16", "in_flow": 22.58, "in_scope": 2.499}, {"form": "搜索广告", "in_flow": 11.92, "in_scope": 1.319}, {"form": "横版视频 16:9", "in_flow": 6.8, "in_scope": 0.752}, {"form": "其他形式", "in_flow": 0.71, "in_scope": 0.079}], "微信公众号": [{"form": "横版大图 16:9", "in_flow": 29.73, "in_scope": 1.41}, {"form": "竖版视频 9:16", "in_flow": 27.26, "in_scope": 1.292}, {"form": "960×540单图", "in_flow": 17.53, "in_scope": 0.831}, {"form": "横版视频 16:9", "in_flow": 16.25, "in_scope": 0.77}, {"form": "常规多图 1:1 九图", "in_flow": 2.92, "in_scope": 0.138}, {"form": "未标注形式", "in_flow": 2.84, "in_scope": 0.135}, {"form": "其他形式", "in_flow": 3.48, "in_scope": 0.165}], "微信搜一搜": [{"form": "搜索广告", "in_flow": 85.86, "in_scope": 1.843}, {"form": "搜一搜合约品专", "in_flow": 10.76, "in_scope": 0.231}, {"form": "其他形式", "in_flow": 3.38, "in_scope": 0.073}], "搜索广告": [{"form": "闪屏-纯静态", "in_flow": 26.62, "in_scope": 0.106}, {"form": "搜索广告", "in_flow": 22.67, "in_scope": 0.091}, {"form": "竖版视频 9:16", "in_flow": 17.16, "in_scope": 0.069}, {"form": "横版大图 16:9", "in_flow": 13.32, "in_scope": 0.053}, {"form": "竖版大图 9:16", "in_flow": 10.73, "in_scope": 0.043}, {"form": "横版视频 16:9", "in_flow": 4.82, "in_scope": 0.019}, {"form": "其他形式", "in_flow": 4.68, "in_scope": 0.019}]}, "form_total": [{"form": "竖版视频 9:16", "share": 44.554}, {"form": "未标注形式", "share": 11.339}, {"form": "横版大图 16:9", "share": 7.975}, {"form": "1280x720视频", "share": 5.16}, {"form": "横版视频 4:3", "share": 4.754}, {"form": "竖版大图 9:16", "share": 4.516}, {"form": "横版视频 16:9", "share": 3.749}, {"form": "搜索广告", "share": 3.265}, {"form": "常规多图 1:1 九图", "share": 2.668}, {"form": "视频号互选广告 图文 16:9", "share": 2.051}, {"form": "常规大图 1:1", "share": 1.621}, {"form": "视频号动态原生推广", "share": 1.293}, {"form": "腾讯新闻", "share": 1.281}, {"form": "直播实时画面", "share": 0.944}, {"form": "960×540单图", "share": 0.831}, {"form": "1482", "share": 0.723}, {"form": "腾讯视频APP-Phone版-个人中心置顶位-16:9视频", "share": 0.698}, {"form": "闪屏轻互动", "share": 0.603}, {"form": "卡片广告 横版大图 16:9", "share": 0.528}, {"form": "腾讯视频-全屏暂停-视频广告", "share": 0.259}, {"form": "闪屏-纯静态", "share": 0.239}, {"form": "搜一搜合约品专", "share": 0.231}, {"form": "oneshot-焦点图-视频", "share": 0.117}, {"form": "常规多图 1:1 六图", "share": 0.113}, {"form": "卡片广告 横版视频 16:9", "share": 0.099}, {"form": "常规多图 1:1 四图", "share": 0.086}, {"form": "960×540视频", "share": 0.074}, {"form": "常规多图 1:1 三图", "share": 0.051}, {"form": "橱窗广告 - 图片", "share": 0.035}, {"form": "闪屏视频 9:16", "share": 0.032}, {"form": "激励浏览广告", "share": 0.029}, {"form": "腾讯视频-PC端-视频暂停贴", "share": 0.02}, {"form": "搜索品专-创意形式", "share": 0.014}, {"form": "橱窗广告 - 视频", "share": 0.012}, {"form": "多图", "share": 0.011}, {"form": "常规视频 4:3", "share": 0.009}, {"form": "腾讯视频-TV-单图暂停", "share": 0.005}, {"form": "横版三小图 3:2", "share": 0.004}, {"form": "腾讯视频APP-详情页-banner-16:9图片", "share": 0.003}, {"form": "横版图片20:3-变形金钢专用", "share": 0.003}, {"form": "多视频轮播", "share": 0.001}, {"form": "1009", "share": 0.001}, {"form": "横版小图 3:2", "share": 0.0}, {"form": "常规图片", "share": 0.0}], "n_combo": 143, "n_flow": 9, "n_form": 44, "check_diff": 0.0, "level_counts": {"2": 143, "0": 1}}, "日用百货": {"label": "KPI 二级行业 · 日用百货（消电日百下）", "flows": [{"name": "微信视频号", "share": 49.055}, {"name": "微信小程序", "share": 37.752}, {"name": "微信公众号", "share": 4.442}, {"name": "微信朋友圈", "share": 3.796}, {"name": "平台与内容广告", "share": 2.714}, {"name": "微信搜一搜", "share": 1.901}, {"name": "移动联盟", "share": 0.212}, {"name": "搜索广告", "share": 0.129}], "flow_forms": {"微信视频号": [{"form": "竖版视频 9:16", "in_flow": 92.42, "in_scope": 45.338}, {"form": "视频号动态原生推广", "in_flow": 2.87, "in_scope": 1.408}, {"form": "其他形式", "in_flow": 4.71, "in_scope": 2.309}], "微信小程序": [{"form": "竖版视频 9:16", "in_flow": 95.23, "in_scope": 35.951}, {"form": "其他形式", "in_flow": 4.77, "in_scope": 1.801}], "微信公众号": [{"form": "竖版视频 9:16", "in_flow": 56.06, "in_scope": 2.49}, {"form": "横版大图 16:9", "in_flow": 20.3, "in_scope": 0.902}, {"form": "横版视频 16:9", "in_flow": 11.03, "in_scope": 0.49}, {"form": "常规多图 1:1 九图", "in_flow": 3.72, "in_scope": 0.165}, {"form": "卡片广告 横版大图 16:9", "in_flow": 1.98, "in_scope": 0.088}, {"form": "视频号动态原生推广", "in_flow": 1.83, "in_scope": 0.081}, {"form": "960×540单图", "in_flow": 1.58, "in_scope": 0.07}, {"form": "其他形式", "in_flow": 3.5, "in_scope": 0.155}], "微信朋友圈": [{"form": "竖版视频 9:16", "in_flow": 55.12, "in_scope": 2.092}, {"form": "常规多图 1:1 九图", "in_flow": 19.95, "in_scope": 0.757}, {"form": "直播实时画面", "in_flow": 10.22, "in_scope": 0.388}, {"form": "常规大图 1:1", "in_flow": 7.93, "in_scope": 0.301}, {"form": "卡片广告 横版大图 16:9", "in_flow": 2.61, "in_scope": 0.099}, {"form": "其他形式", "in_flow": 4.16, "in_scope": 0.158}], "平台与内容广告": [{"form": "竖版视频 9:16", "in_flow": 86.97, "in_scope": 2.36}, {"form": "横版大图 16:9", "in_flow": 5.61, "in_scope": 0.152}, {"form": "横版视频 16:9", "in_flow": 4.17, "in_scope": 0.113}, {"form": "其他形式", "in_flow": 3.25, "in_scope": 0.088}], "微信搜一搜": [{"form": "搜索广告", "in_flow": 98.94, "in_scope": 1.88}, {"form": "其他形式", "in_flow": 1.06, "in_scope": 0.02}], "移动联盟": [{"form": "竖版视频 9:16", "in_flow": 67.36, "in_scope": 0.143}, {"form": "横版大图 16:9", "in_flow": 15.37, "in_scope": 0.033}, {"form": "竖版大图 9:16", "in_flow": 7.18, "in_scope": 0.015}, {"form": "卡片广告 横版大图 16:9", "in_flow": 5.24, "in_scope": 0.011}, {"form": "其他形式", "in_flow": 4.84, "in_scope": 0.01}], "搜索广告": [{"form": "竖版视频 9:16", "in_flow": 74.51, "in_scope": 0.096}, {"form": "横版大图 16:9", "in_flow": 9.81, "in_scope": 0.013}, {"form": "横版视频 16:9", "in_flow": 6.57, "in_scope": 0.008}, {"form": "搜索广告", "in_flow": 3.37, "in_scope": 0.004}, {"form": "闪屏视频 9:16", "in_flow": 2.85, "in_scope": 0.004}, {"form": "其他形式", "in_flow": 2.89, "in_scope": 0.004}]}, "form_total": [{"form": "竖版视频 9:16", "share": 88.471}, {"form": "直播实时画面", "share": 2.163}, {"form": "搜索广告", "share": 1.885}, {"form": "横版大图 16:9", "share": 1.736}, {"form": "视频号动态原生推广", "share": 1.491}, {"form": "常规多图 1:1 九图", "share": 1.097}, {"form": "常规大图 1:1", "share": 0.962}, {"form": "横版视频 16:9", "share": 0.956}, {"form": "视频号互选广告 图文 16:9", "share": 0.383}, {"form": "卡片广告 横版大图 16:9", "share": 0.213}, {"form": "竖版大图 9:16", "share": 0.184}, {"form": "常规多图 1:1 四图", "share": 0.127}, {"form": "常规多图 1:1 三图", "share": 0.085}, {"form": "960×540单图", "share": 0.07}, {"form": "激励浏览广告", "share": 0.068}, {"form": "常规多图 1:1 六图", "share": 0.054}, {"form": "闪屏视频 9:16", "share": 0.019}, {"form": "搜一搜合约品专", "share": 0.017}, {"form": "卡片广告 横版视频 16:9", "share": 0.015}, {"form": "未标注形式", "share": 0.004}, {"form": "多图", "share": 0.001}, {"form": "常规视频 4:3", "share": 0.0}, {"form": "多视频轮播", "share": 0.0}, {"form": "横版小图 3:2", "share": 0.0}], "n_combo": 108, "n_flow": 8, "n_form": 24, "check_diff": 0.0, "level_counts": {"2": 108, "0": 1}}, "家纺": {"label": "KPI 三级行业 · 家纺（日用百货下）", "flows": [{"name": "微信视频号", "share": 54.715}, {"name": "微信小程序", "share": 16.71}, {"name": "微信朋友圈", "share": 12.085}, {"name": "微信搜一搜", "share": 6.891}, {"name": "微信公众号", "share": 6.887}, {"name": "平台与内容广告", "share": 2.574}, {"name": "搜索广告", "share": 0.077}, {"name": "移动联盟", "share": 0.062}], "flow_forms": {"微信视频号": [{"form": "竖版视频 9:16", "in_flow": 84.36, "in_scope": 46.155}, {"form": "视频号互选广告 图文 16:9", "in_flow": 4.98, "in_scope": 2.725}, {"form": "视频号动态原生推广", "in_flow": 3.75, "in_scope": 2.052}, {"form": "直播实时画面", "in_flow": 3.73, "in_scope": 2.042}, {"form": "其他形式", "in_flow": 3.18, "in_scope": 1.74}], "微信小程序": [{"form": "竖版视频 9:16", "in_flow": 89.98, "in_scope": 15.036}, {"form": "直播实时画面", "in_flow": 7.59, "in_scope": 1.268}, {"form": "其他形式", "in_flow": 2.43, "in_scope": 0.406}], "微信朋友圈": [{"form": "竖版视频 9:16", "in_flow": 63.93, "in_scope": 7.726}, {"form": "常规多图 1:1 九图", "in_flow": 12.52, "in_scope": 1.513}, {"form": "直播实时画面", "in_flow": 7.74, "in_scope": 0.936}, {"form": "卡片广告 横版大图 16:9", "in_flow": 5.85, "in_scope": 0.707}, {"form": "常规大图 1:1", "in_flow": 4.57, "in_scope": 0.552}, {"form": "竖版大图 9:16", "in_flow": 1.68, "in_scope": 0.203}, {"form": "其他形式", "in_flow": 3.71, "in_scope": 0.448}], "微信搜一搜": [{"form": "搜索广告", "in_flow": 98.05, "in_scope": 6.756}, {"form": "其他形式", "in_flow": 1.95, "in_scope": 0.134}], "微信公众号": [{"form": "竖版视频 9:16", "in_flow": 56.2, "in_scope": 3.87}, {"form": "横版视频 16:9", "in_flow": 22.51, "in_scope": 1.55}, {"form": "横版大图 16:9", "in_flow": 6.58, "in_scope": 0.453}, {"form": "卡片广告 横版大图 16:9", "in_flow": 5.79, "in_scope": 0.399}, {"form": "常规多图 1:1 九图", "in_flow": 4.2, "in_scope": 0.289}, {"form": "其他形式", "in_flow": 4.72, "in_scope": 0.325}], "平台与内容广告": [{"form": "竖版视频 9:16", "in_flow": 83.18, "in_scope": 2.141}, {"form": "横版视频 16:9", "in_flow": 12.71, "in_scope": 0.327}, {"form": "其他形式", "in_flow": 4.11, "in_scope": 0.106}], "搜索广告": [{"form": "竖版视频 9:16", "in_flow": 94.18, "in_scope": 0.073}, {"form": "横版视频 16:9", "in_flow": 3.37, "in_scope": 0.003}, {"form": "其他形式", "in_flow": 2.45, "in_scope": 0.002}], "移动联盟": [{"form": "竖版视频 9:16", "in_flow": 82.23, "in_scope": 0.051}, {"form": "横版大图 16:9", "in_flow": 6.26, "in_scope": 0.004}, {"form": "竖版大图 9:16", "in_flow": 5.97, "in_scope": 0.004}, {"form": "卡片广告 横版大图 16:9", "in_flow": 2.24, "in_scope": 0.001}, {"form": "其他形式", "in_flow": 3.31, "in_scope": 0.002}]}, "form_total": [{"form": "竖版视频 9:16", "share": 75.052}, {"form": "搜索广告", "share": 6.757}, {"form": "直播实时画面", "share": 4.298}, {"form": "视频号互选广告 图文 16:9", "share": 2.725}, {"form": "横版视频 16:9", "share": 2.627}, {"form": "视频号动态原生推广", "share": 2.227}, {"form": "常规多图 1:1 九图", "share": 2.009}, {"form": "常规大图 1:1", "share": 1.291}, {"form": "卡片广告 横版大图 16:9", "share": 1.161}, {"form": "横版大图 16:9", "share": 0.705}, {"form": "竖版大图 9:16", "share": 0.285}, {"form": "常规多图 1:1 三图", "share": 0.239}, {"form": "常规多图 1:1 四图", "share": 0.209}, {"form": "激励浏览广告", "share": 0.148}, {"form": "搜一搜合约品专", "share": 0.134}, {"form": "卡片广告 横版视频 16:9", "share": 0.082}, {"form": "常规多图 1:1 六图", "share": 0.047}, {"form": "多图", "share": 0.004}, {"form": "常规视频 4:3", "share": 0.0}, {"form": "闪屏视频 9:16", "share": 0.0}, {"form": "多视频轮播", "share": 0.0}], "n_combo": 93, "n_flow": 8, "n_form": 21, "check_diff": 0.0, "level_counts": {"2": 93, "0": 1}}}, "meta": {"flow_min": 0.05, "form_cum": 95.0}, "diff": {"flows": [{"name": "微信视频号", "cur": 54.715, "base": 49.055, "pp": 5.66, "flag": ""}, {"name": "微信小程序", "cur": 16.71, "base": 37.752, "pp": -21.04, "flag": ""}, {"name": "微信朋友圈", "cur": 12.085, "base": 3.796, "pp": 8.29, "flag": ""}, {"name": "微信搜一搜", "cur": 6.891, "base": 1.901, "pp": 4.99, "flag": ""}, {"name": "微信公众号", "cur": 6.887, "base": 4.442, "pp": 2.44, "flag": ""}, {"name": "平台与内容广告", "cur": 2.574, "base": 2.714, "pp": -0.14, "flag": ""}, {"name": "搜索广告", "cur": 0.077, "base": 0.129, "pp": -0.05, "flag": ""}, {"name": "移动联盟", "cur": 0.062, "base": 0.212, "pp": -0.15, "flag": ""}], "forms": [{"name": "搜索广告", "cur": 6.757, "base": 1.885, "pp": 4.87, "flag": ""}, {"name": "视频号互选广告 图文 16:9", "cur": 2.725, "base": 0.383, "pp": 2.34, "flag": ""}, {"name": "直播实时画面", "cur": 4.298, "base": 2.163, "pp": 2.14, "flag": ""}, {"name": "横版视频 16:9", "cur": 2.627, "base": 0.956, "pp": 1.67, "flag": ""}, {"name": "卡片广告 横版大图 16:9", "cur": 1.161, "base": 0.213, "pp": 0.95, "flag": ""}, {"name": "常规多图 1:1 九图", "cur": 2.009, "base": 1.097, "pp": 0.91, "flag": ""}, {"name": "视频号动态原生推广", "cur": 2.227, "base": 1.491, "pp": 0.74, "flag": ""}, {"name": "常规大图 1:1", "cur": 1.291, "base": 0.962, "pp": 0.33, "flag": ""}, {"name": "常规多图 1:1 三图", "cur": 0.239, "base": 0.085, "pp": 0.15, "flag": ""}, {"name": "搜一搜合约品专", "cur": 0.134, "base": 0.017, "pp": 0.12, "flag": ""}, {"name": "竖版大图 9:16", "cur": 0.285, "base": 0.184, "pp": 0.1, "flag": ""}, {"name": "常规多图 1:1 四图", "cur": 0.209, "base": 0.127, "pp": 0.08, "flag": ""}, {"name": "激励浏览广告", "cur": 0.148, "base": 0.068, "pp": 0.08, "flag": ""}, {"name": "卡片广告 横版视频 16:9", "cur": 0.082, "base": 0.015, "pp": 0.07, "flag": ""}, {"name": "多图", "cur": 0.004, "base": 0.001, "pp": 0.0, "flag": ""}, {"name": "常规视频 4:3", "cur": 0.0, "base": 0.0, "pp": 0, "flag": ""}, {"name": "横版小图 3:2", "cur": null, "base": 0.0, "pp": 0, "flag": "家纺无"}, {"name": "多视频轮播", "cur": 0.0, "base": 0.0, "pp": 0, "flag": ""}, {"name": "未标注形式", "cur": null, "base": 0.004, "pp": -0.0, "flag": "家纺无"}, {"name": "常规多图 1:1 六图", "cur": 0.047, "base": 0.054, "pp": -0.01, "flag": ""}, {"name": "闪屏视频 9:16", "cur": 0.0, "base": 0.019, "pp": -0.02, "flag": ""}, {"name": "960×540单图", "cur": null, "base": 0.07, "pp": -0.07, "flag": "家纺无"}, {"name": "横版大图 16:9", "cur": 0.705, "base": 1.736, "pp": -1.03, "flag": ""}, {"name": "竖版视频 9:16", "cur": 75.052, "base": 88.471, "pp": -13.42, "flag": ""}]}};
+const S1 = D.scopes['消电日百'], S2 = D.scopes['日用百货'], S3 = D.scopes['家纺'];
+const C1 = '#C3D2EA', C2 = '#9DBDFF', C3 = '#296BEF';
+const charts = [];
+function g2(pad) {
+  const w = window.innerWidth;
+  return Object.assign({ left: w < 600 ? 84 : 118, right: w < 600 ? 26 : 60, top: 46, bottom: 36 }, pad || {});
+}
+
+/* 1. 版位占比三层对比 */
+const flowNames = S3.flows.map(f => f.name);            // 按家纺降序
+const m1 = {}, m2 = {}, m3 = {};
+S1.flows.forEach(f => m1[f.name] = f.share);
+S2.flows.forEach(f => m2[f.name] = f.share);
+S3.flows.forEach(f => m3[f.name] = f.share);
+const order = flowNames.slice().reverse();
+const c1 = echarts.init(document.getElementById('chartFlow'));
+c1.setOption({
+  color: [C1, C2, C3],
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, valueFormatter: v => (v === null || v === undefined ? '—' : Number(v).toFixed(2) + '%') },
+  legend: { top: 4, itemWidth: 12, itemHeight: 8, textStyle: { fontSize: 11, color: '#5b6478' },
+    data: ['消电日百（一级）', '日用百货（二级）', '家纺（三级）'] },
+  grid: g2({ top: 46 }),
+  xAxis: { type: 'value', name: '消耗占比 %', nameLocation: 'middle', nameGap: 24,
+    nameTextStyle: { color: '#9aa4b5', fontSize: 11 },
+    axisLabel: { color: '#7b8598', fontSize: 11 }, splitLine: { lineStyle: { color: '#f0f3f8' } } },
+  yAxis: { type: 'category', data: order, axisLabel: { color: '#5b6478', fontSize: 11.5 },
+    axisLine: { lineStyle: { color: '#dfe4ed' } } },
+  series: [
+    { name: '消电日百（一级）', type: 'bar', data: order.map(n => m1[n] === undefined ? null : m1[n]), barWidth: '26%' },
+    { name: '日用百货（二级）', type: 'bar', data: order.map(n => m2[n] === undefined ? null : m2[n]), barWidth: '26%' },
+    { name: '家纺（三级）', type: 'bar', data: order.map(n => m3[n] === undefined ? null : m3[n]), barWidth: '26%',
+      label: { show: true, position: 'right', fontSize: 10.5, fontWeight: 'bold', color: '#296BEF',
+        formatter: p => (p.value === null || p.value === undefined) ? '' : p.value.toFixed(2) + '%' } }
+  ]
+});
+charts.push(c1);
+
+/* 2. 家纺 版位 × 形式 热力图 */
+const formOrder = S3.form_total.slice(0, 8).map(f => f.form);
+const flowOrder = S3.flows.map(f => f.name).reverse();
+const heat = [];
+flowOrder.forEach((fl, y) => {
+  const rows = S3.flow_forms[fl] || [];
+  formOrder.forEach((fm, x) => {
+    const r = rows.find(z => z.form === fm);
+    heat.push([x, y, r ? r.in_flow : null]);
+  });
+});
+const c2 = echarts.init(document.getElementById('chartHeat'));
+c2.setOption({
+  tooltip: { formatter: p => (p.value[2] === null || p.value[2] === undefined)
+      ? `${flowOrder[p.value[1]]} × ${formOrder[p.value[0]]}<br/>该版位无此形式`
+      : `${flowOrder[p.value[1]]} × ${formOrder[p.value[0]]}<br/>版位内占比 ${p.value[2]}%` },
+  grid: { left: window.innerWidth < 600 ? 84 : 118, right: 20, top: 78, bottom: 96 },
+  xAxis: { type: 'category', data: formOrder, axisLabel: { color: '#5b6478', fontSize: 10.5, interval: 0, rotate: 30 },
+    splitArea: { show: true } },
+  yAxis: { type: 'category', data: flowOrder, axisLabel: { color: '#5b6478', fontSize: 11 }, splitArea: { show: true } },
+  visualMap: { min: 0, max: 100, orient: 'horizontal', left: 'center', top: 8,
+    inRange: { color: ['#F2F6FE', '#CBDCFE', '#A6C3FF', '#80AAFF', '#4080FF', '#296BEF', '#0B4FD9'] },
+    textStyle: { fontSize: 10, color: '#7b8598' }, itemWidth: 12, itemHeight: 90 },
+  series: [{
+    type: 'heatmap', data: heat,
+    label: { show: true, fontSize: 10, formatter: p => (p.value[2] === null || p.value[2] === undefined) ? '-' : (p.value[2] >= 1 ? p.value[2].toFixed(0) : (p.value[2] > 0 ? '<1' : '0')) },
+    emphasis: { itemStyle: { shadowBlur: 8, shadowColor: 'rgba(0,0,0,.25)' } }
+  }]
+});
+charts.push(c2);
+
+/* 3. 形式差异（家纺 − 日用百货） */
+const allDiff = D.diff.forms.filter(r => Math.abs(r.pp) >= 0.05);
+const pos = allDiff.filter(r => r.pp > 0).slice(0, 8);
+const neg = allDiff.filter(r => r.pp < 0).slice(-6);
+const diffForms = pos.concat(neg).sort((a, b) => a.pp - b.pp);
+const c3 = echarts.init(document.getElementById('chartDiff'));
+c3.setOption({
+  tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' },
+    formatter: p => { const r = diffForms[p[0].dataIndex];
+      return `${r.name}<br/>家纺 ${r.cur === null ? '—' : r.cur + '%'} ｜ 日用百货 ${r.base === null ? '—' : r.base + '%'}<br/>差值 ${r.pp > 0 ? '+' : ''}${r.pp}pp`; } },
+  grid: { left: window.innerWidth < 600 ? 120 : 190, right: 56, top: 18, bottom: 34 },
+  xAxis: { type: 'value', name: 'pp', nameTextStyle: { color: '#9aa4b5', fontSize: 11 },
+    axisLabel: { color: '#7b8598', fontSize: 11 }, splitLine: { lineStyle: { color: '#f0f3f8' } } },
+  yAxis: { type: 'category', data: diffForms.map(r => r.name), axisLabel: { color: '#5b6478', fontSize: 10.5 },
+    axisLine: { lineStyle: { color: '#dfe4ed' } } },
+  series: [{
+    type: 'bar', barWidth: '60%',
+    data: diffForms.map(r => ({ value: r.pp, itemStyle: { color: r.pp > 0 ? '#3E79F0' : '#F76852', borderRadius: 3 } })),
+    label: { show: true, position: 'right', fontSize: 10, fontWeight: 'bold',
+      formatter: p => (p.value > 0 ? '+' : '') + p.value.toFixed(2) + 'pp',
+      color: p => p.value > 0 ? '#296BEF' : '#e0483c' },
+    markLine: { silent: true, symbol: 'none', lineStyle: { color: '#c9d0dd' }, data: [{ xAxis: 0 }] }
+  }]
+});
+charts.push(c3);
+
+window.addEventListener('resize', () => charts.forEach(c => c.resize()));
+
+</script>
+<script>(function(){var _h=0,_t;function m(){var b=document.body;if(!b)return 0;return Math.max(b.scrollHeight,b.offsetHeight,Math.ceil(b.getBoundingClientRect().height))}function s(){var h=m();if(h>0&&h!==_h){_h=h;window.parent.postMessage({type:"iframe-resize",height:h},"*")}}function d(){clearTimeout(_t);_t=setTimeout(s,150)}if(document.readyState==="complete")s();else window.addEventListener("load",s);window.addEventListener("resize",d);if(typeof ResizeObserver!=="undefined"){var ro=new ResizeObserver(d);ro.observe(document.documentElement);if(document.body)ro.observe(document.body)}})();</script><div id="__idata_artifact_err_overlay__" style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);display:none;width:min(640px,calc(100vw - 48px));max-height:80vh;padding:24px 28px;background:#ffffff;border:1px solid #fca5a5;border-left:4px solid #ef4444;border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,0.12);z-index:2147483646;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei','Segoe UI',sans-serif;color:#7f1d1d;box-sizing:border-box;"><div style="display:flex;align-items:center;gap:10px;font-size:16px;font-weight:600;margin-bottom:14px;"><span style="display:inline-flex;width:24px;height:24px;align-items:center;justify-content:center;background:#ef4444;color:#fff;border-radius:50%;font-size:14px;font-weight:bold;flex-shrink:0;">!</span><span>图表渲染失败</span></div><pre id="__idata_artifact_err_msg__" style="margin:0;padding:14px 16px;background:#fef2f2;border-radius:8px;font-size:12px;line-height:1.65;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#7f1d1d;max-height:60vh;overflow:auto;"></pre><div style="margin-top:12px;font-size:11px;color:#9ca3af;line-height:1.5;"><span id="__idata_artifact_err_copy_inline__" style="color:#5867ed;cursor:pointer;text-decoration:underline;">复制错误</span><span style="margin-left:4px;">报告给大模型可自动修复该脚本</span></div><div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;"><button id="__idata_artifact_err_copy_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#5867ed;border:1px solid #5867ed;border-radius:6px;cursor:pointer;">复制错误</button><button id="__idata_artifact_err_ignore_btn__" type="button" style="padding:6px 14px;font-size:12px;background:#fff;color:#7f1d1d;border:1px solid #fca5a5;border-radius:6px;cursor:pointer;">忽略错误</button></div></div><script>(function(){var ov=document.getElementById('__idata_artifact_err_overlay__');var msg=document.getElementById('__idata_artifact_err_msg__');if(!ov||!msg)return;var shownSet={};var m=window.location.pathname.match(/\/artifacts_v2\/([^/]+)\/(.+)$/);var sessionId=m?m[1]:'';var artifactName=m?decodeURIComponent(m[2]):'';function _hash(s){var h=5381;for(var i=0;i<s.length;i++){h=((h<<5)+h+s.charCodeAt(i))|0;}return (h>>>0).toString(36);}function _ignoreKey(t){return 'adw:artifact:err-ignored:'+sessionId+':'+artifactName+':'+_hash(t);}function _show(t){if(!t||shownSet[t])return;shownSet[t]=1;try{if(localStorage.getItem(_ignoreKey(t))){return;}}catch(_e){}msg.textContent=String(t).slice(0,3000);ov.style.display='block';}var q=window.__idata_artifact_error__||[];for(var i=0;i<q.length;i++)_show(q[i]);window.addEventListener('error',function(ev){var parts=[];if(ev.error&&(ev.error.stack||ev.error.message)){parts.push(String(ev.error.stack||ev.error.message));}else{parts.push(ev.message||'Unknown error');}if(ev.filename){parts.push('\n(at '+ev.filename+':'+(ev.lineno||'?')+':'+(ev.colno||'?')+')');}_show(parts.join('\n'));});window.addEventListener('unhandledrejection',function(ev){var r=ev.reason;_show((r&&(r.stack||r.message))||r||'Unhandled Promise rejection');});function _copyError(){var txt=msg.textContent;if(!txt)return;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){},function(){_copyFallback(txt);});}else{_copyFallback(txt);}}function _copyFallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(_e){}document.body.removeChild(ta);}function _ignoreError(){var txt=msg.textContent;try{localStorage.setItem(_ignoreKey(txt),'1');}catch(_e){}ov.style.display='none';}var copyInline=document.getElementById('__idata_artifact_err_copy_inline__');if(copyInline)copyInline.addEventListener('click',_copyError);var copyBtn=document.getElementById('__idata_artifact_err_copy_btn__');if(copyBtn){copyBtn.addEventListener('click',function(){_copyError();var orig=copyBtn.textContent;copyBtn.textContent='已复制';setTimeout(function(){copyBtn.textContent=orig;},1500);});}var ignoreBtn=document.getElementById('__idata_artifact_err_ignore_btn__');if(ignoreBtn)ignoreBtn.addEventListener('click',_ignoreError);})();</script><style id="__adata_wm_style__">.__adata_wm__{position:fixed;inset:0;pointer-events:none;z-index:2147483647;background-repeat:repeat;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><text x='50%' y='50%' fill='rgba(0,0,0,0.08)' font-size='14' font-family='-apple-system,Segoe UI,sans-serif' text-anchor='middle' transform='rotate(-25 120 80)'>miapei</text></svg>")}</style><div class="__adata_wm__" aria-hidden="true"></div></body>
+</html>
